@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>VentureOS TikTok sign-in</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Almost done</h1>
+<p>Copy this whole address and paste it into the VentureOS terminal window that is waiting for it.</p>
+<p class="box" id="addr"></p>
+<p><button id="copy" type="button">Copy address</button> <span id="done"></span></p>
+<p>The address holds a one-time sign-in code. It is only read in this browser; this page sends it nowhere.</p>
+<script>
+  var a = document.getElementById("addr");
+  a.textContent = location.href;
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(location.href).then(function () { document.getElementById("done").textContent = "Copied."; });
+  };
+</script>
+</body>
+</html>
